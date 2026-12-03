@@ -1,5 +1,5 @@
-package api;
 
+package api;
 
 import static io.restassured.RestAssured.*;
 
@@ -11,11 +11,13 @@ public class NegativeApiTest {
     public void invalidUserTest() {
 
         given()
+            .header("Accept", "application/json")
 
         .when()
             .get("https://reqres.in/api/users/9999")
 
         .then()
+            .log().ifValidationFails()
             .statusCode(404);
     }
 }

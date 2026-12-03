@@ -1,4 +1,6 @@
+
 package api;
+
 import static io.restassured.RestAssured.*;
 import static org.hamcrest.Matchers.*;
 
@@ -16,12 +18,14 @@ public class RequestBodyTest {
 
         given()
             .header("Content-Type", "application/json")
+            .header("Accept", "application/json")
             .body(requestBody)
 
         .when()
             .post("https://reqres.in/api/users")
 
         .then()
+            .log().ifValidationFails()
             .statusCode(201)
             .body("name", equalTo("Karuthammal"))
             .body("job", equalTo("QA Tester"));

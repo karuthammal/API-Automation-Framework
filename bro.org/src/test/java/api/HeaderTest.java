@@ -16,6 +16,7 @@ public class HeaderTest {
             .get("https://reqres.in/api/users?page=2")
 
         .then()
+            .log().all()        
             .statusCode(200)
             .body("page", equalTo(2));
     }
